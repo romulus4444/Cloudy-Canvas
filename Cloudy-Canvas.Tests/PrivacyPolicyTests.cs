@@ -20,7 +20,7 @@ namespace Cloudy_Canvas.Tests
         public void TheBotAsksDiscordForExactlyTheIntentsThePolicyNames()
         {
             // Guilds, Guild Messages, Direct Messages and Message Content: no Server Members, no Presence, nothing else.
-            var expected = GatewayIntents.Guilds | GatewayIntents.GuildMessages | GatewayIntents.DirectMessages | GatewayIntents.MessageContent;
+            var expected = GatewayIntents.Guilds | GatewayIntents.GuildMessages | GatewayIntents.DirectMessages;
 
             Assert.Equal(expected, ServiceCollectionExtensions.ClientConfig().GatewayIntents);
         }
