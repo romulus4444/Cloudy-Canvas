@@ -2,6 +2,7 @@ namespace Cloudy_Canvas.Helpers
 {
     using System;
     using Cloudy_Canvas.Settings;
+    using Discord;
 
     /// <summary>What the bot does with a message once it is known to start with the prefix or a mention of the bot.</summary>
     public static class CommandRouting
@@ -36,7 +37,7 @@ namespace Cloudy_Canvas.Helpers
             // A mention gets its own reply whatever follows it; it is not run as a command.
             if (startsWithMention)
             {
-                return Mention;
+                content = settings.Prefix + content[(content.IndexOf('>') + 1)..].Trim();
             }
 
             var parsed = DiscordHelper.ResolveAliases(content, settings);
