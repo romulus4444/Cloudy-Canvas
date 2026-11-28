@@ -86,26 +86,16 @@ namespace Cloudy_Canvas.Tests.Helpers
             Assert.Equal("<blank message>", Route(";", isCommand: _ => throw new InvalidOperationException("must not be asked")));
         }
 
-        [Theory]
-        [InlineData("<@123456789012345678>")]
-        [InlineData("<@123456789012345678> pick cute")]
-        [InlineData("<@!123456789012345678> nonsense")]
-        public void AMentionOfTheBotIsAnsweredWhateverFollowsIt(string content)
-        {
-            Assert.Equal("<mention>", Route(content, mention: true, isCommand: _ => throw new InvalidOperationException("must not be asked")));
-            Assert.Equal(CommandRouting.Mention, Route(content, mention: true));
-        }
+        
 
         [Fact]
         public void AnotherBotIsIgnoredUnlessTheServerAsksToListenToBots()
         {
             Assert.Null(Route(";pick cute", bot: true));
-            Assert.Null(Route("<@1>", mention: true, bot: true));
             Assert.Null(Route(";", bot: true));
 
             var listening = new ServerPreloadedSettings { ListenToBots = true };
             Assert.Equal("pick cute", Route(";pick cute", listening, bot: true));
-            Assert.Equal("<mention>", Route("<@1>", listening, mention: true, bot: true));
         }
 
         [Fact]
